@@ -1,0 +1,11 @@
+fastapi
+uvicorn
+sqlalchemy
+pymysql
+pandas
+urllib3<2.0
+tushare
+openai
+python-dotenv
+google-genai
+pandas_ta

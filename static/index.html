@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A-Master 智能诊股</title>
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <style>
+    .scrollable-report {
+      height: 400px;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar styling for better aesthetics */
+    .scrollable-report::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .scrollable-report::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 4px;
+    }
+
+    .scrollable-report::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+
+    .scrollable-report::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-gray-900">
+  <div id="app">
+    <div class="flex flex-col items-center justify-center min-h-[50vh] py-10 text-center">
+      <h1 class="text-4xl font-bold mb-4 text-blue-600">A-Master 智能诊股系统</h1>
+      <p class="text-lg text-gray-600 mb-8">输入股票代码，获取 AI 深度分析报告</p>
+
+      <div class="w-full max-w-md mb-8">
+        <div class="relative">
+          <input type="text" id="stock-input"
+            class="w-full px-4 py-3 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            placeholder="输入股票代码 (如 600519.SH)" value="" autocomplete="off">
+          <button id="analyze-btn"
+            class="absolute right-2 top-2 bottom-2 px-4 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors disabled:bg-blue-300">
+            分析
+          </button>
+
+          <!-- Autocomplete Dropdown -->
+          <div id="stock-dropdown"
+            class="hidden absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto text-left">
+            <!-- Items will be injected here -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading State -->
+      <div id="loading" class="hidden w-full max-w-4xl text-center py-12">
+        <div class="inline-block animate-spin rounded-full h-8 w-8 border-4 border-blue-500 border-t-transparent"></div>
+        <p class="mt-4 text-gray-600">正在进行多维度 AI 分析，请稍候...</p>
+        <div class="mt-4 flex justify-center space-x-4 text-sm text-gray-400">
+          <span>✅ 财务数据获取</span>
+          <span>✅ 技术指标计算</span>
+          <span>🔄 LLM 深度推理</span>
+        </div>
+      </div>
+
+      <!-- Dashboard -->
+      <div id="dashboard" class="hidden w-full px-4 text-left">
+        <!-- Stock Header -->
+        <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 mb-6 flex justify-between items-center">
+          <div>
+            <h2 id="stock-name" class="text-2xl font-bold text-gray-800">--</h2>
+            <p id="stock-code" class="text-gray-500">--</p>
+          </div>
+          <div class="text-right">
+            <p class="text-sm text-gray-500">当前价格</p>
+            <p id="stock-price" class="text-3xl font-bold text-gray-900">--</p>
+          </div>
+        </div>
+
+        <!-- 4 Modules Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <h3 class="font-semibold text-lg mb-3 text-indigo-600 flex items-center">
+              📊 基本面分析
+            </h3>
+            <div id="report-fundamental" class="text-sm text-gray-700 leading-relaxed prose prose-sm scrollable-report">
+            </div>
+          </div>
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <h3 class="font-semibold text-lg mb-3 text-pink-600 flex items-center">
+              📈 技术面分析
+            </h3>
+            <div id="report-technical" class="text-sm text-gray-700 leading-relaxed prose prose-sm scrollable-report">
+            </div>
+          </div>
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <h3 class="font-semibold text-lg mb-3 text-orange-600 flex items-center">
+              💰 资金面分析
+            </h3>
+            <div id="report-funds" class="text-sm text-gray-700 leading-relaxed prose prose-sm scrollable-report"></div>
+          </div>
+          <div class="p-6 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition-shadow">
+            <h3 class="font-semibold text-lg mb-3 text-teal-600 flex items-center">
+              📰 行业与舆情
+            </h3>
+            <div id="report-news" class="text-sm text-gray-700 leading-relaxed prose prose-sm scrollable-report"></div>
+          </div>
+        </div>
+
+        <!-- Final Conclusion -->
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-xl border border-blue-100 shadow-sm">
+          <h3 class="text-xl font-bold mb-4 text-blue-800 flex items-center">
+            🤖 投资顾问总结报告
+          </h3>
+          <div id="report-conclusion" class="prose prose-blue max-w-none text-gray-800"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+
+</html>
